@@ -1,0 +1,31 @@
+<div class="client-page">
+  <!-- Header de la página -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Gestión de Fuec</h2>
+        <p>Administra todos los fuec de tu flota de transporte</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="card" style="margin-bottom: 4vh !important;">
+      <!-- Toolbar -->
+      <app-toolbar (dialogAddForm)="open()" (exportClicked)="onExport()"></app-toolbar>
+      <!-- Datatable -->
+      <app-datatable [data]="fuecs" [totalRecords]="totalRecords" [datatableField]="datatableField"
+        [activityUser]="activityUser" [type]="'fuecs'" (lazyLoad)="loadFuecs($event)"
+        (dialogEditForm)="edit($event)" (dialogViewData)="view($event)" (dialogDeleteData)="delete($event)" (rowId)="onDownload($event)" />
+      <!-- Add -->
+      <app-dialog-add [fields]="fields" [type]="'Fuecs'" (formSubmittedEvent)="handleFormSubmit($event)"
+        (typeDocumentChanged)="handleTypeDocumentChange($event)"></app-dialog-add>
+      <!-- Edit -->
+      <app-dialog-edit [fields]="fields" [type]="'Fuec'" (formEditedSubmittedEvent)="handleFormEditSubmit($event)" [dataToEditSignal]="selectedFuec"
+      [typeContractIdSignal]="selectedTypeFuec" />
+
+      <app-dialog-view [dataViewSignal]="dataView" [dataToViewSignal]="dataToView" [type]="'Fuec'"></app-dialog-view>
+
+      <p-confirmdialog></p-confirmdialog>
+    </div>
+  </div>
+</div>

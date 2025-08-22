@@ -1,0 +1,114 @@
+<div class="card flex justify-center">
+  <p-dialog [(visible)]="visible" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '50vw' }" [draggable]="false" [resizable]="false" (onHide)="closeDialog()">
+    <!-- Header -->
+    <ng-template #header>
+      <div class="inline-flex items-center justify-center gap-2">
+        <span class="font-bold whitespace-nowrap">Editar {{ type }} </span>
+      </div>
+    </ng-template>
+    <div class="flex justify-center mt-2 mb-4">
+      <label for="avatarInput" class="cursor-pointer relative group">
+        <!-- Imagen o ícono -->
+        <p-avatar [image]="pathFile+ '/' +path" shape="circle" size="xlarge"
+          styleClass="avatar shadow-2 border-2 border-gray-200 hover:border-primary-500 transition-all duration-200"
+          [style]="{ width: '90px', height: '90px', fontSize: '1.6rem'}" *ngIf="path">
+        </p-avatar>
+        <p-avatar [label]="firstLetter()" shape="circle" size="xlarge"
+          styleClass="shadow-2 border-2 border-gray-200 hover:border-primary-500 transition-all duration-200"
+          [style]="{ width: '90px', height: '90px', fontSize: '1.6rem' }" *ngIf="!path">
+        </p-avatar>
+        <input type="file" accept="image/*" id="avatarInput" (change)="onFileSelected($event)" hidden />
+      </label>
+    </div>
+
+    <!-- Formulario -->
+    <form *ngIf="form" [formGroup]="form" class="grid">
+      <div class="row">
+        <ng-container *ngFor="let field of fieldsForm; let i = index">
+          <div class="col mt-2 mb-2" *ngIf="field.showField == null || field.showField()"
+            [ngClass]="field.responsive || 'col-12'">
+            <!-- Select -->
+            <ng-container *ngIf="field.type === 'select'">
+              <p-floatlabel class="w-full md:w-56 mt-4 mb-1">
+                <p-select [options]="field.options" optionValue="value" optionLabel="label" [pTooltip]="field.tooltip"
+                  tooltipPosition="top" appendTo="body" formControlName="{{ toControlName(field.selector) }}"
+                  [class.p-invalid]="isInvalid(toControlName(field.selector))" class="w-full md:w-56" />
+                <label for="{{ field.label }}">
+                  {{ field.label }}{{ field.required ? '*' : '' }}
+                </label>
+              </p-floatlabel>
+            </ng-container>
+
+            <!-- Input -->
+            <ng-container *ngIf="field.type === 'input'">
+              <p-floatlabel class="mt-4 mb-1">
+                <input pInputText [pTooltip]="field.tooltip" tooltipPosition="top" [pKeyFilter]="field.keyFilter"
+                  [type]="field.typeInput || 'text'" formControlName="{{ toControlName(field.selector) }}"
+                  [class.p-invalid]="isInvalid(toControlName(field.selector))" class="w-full"
+                  (blur)="field.blurEvent && onBlurField(field.selector)" />
+                <label for="{{ field.label }}">
+                  {{ field.label }}{{ field.required ? '*' : '' }}
+                </label>
+              </p-floatlabel>
+            </ng-container>
+
+            <!-- Password -->
+            <ng-container *ngIf="field.type === 'password'">
+              <p-floatlabel class="mt-4 mb-1 w-full">
+                <p-password [pTooltip]="field.tooltip" tooltipPosition="top" [pKeyFilter]="field.keyFilter"
+                  [toggleMask]="true" formControlName="{{ toControlName(field.selector) }}"
+                  autocomplete="{{ toControlName(field.selector) }}"
+                  [class.p-invalid]="isInvalid(toControlName(field.selector))" class="w-full"
+                  (blur)="field.blurEvent && onBlurField(field.selector)" />
+                <label for="{{field.label}}">{{field.label}}{{field.required ? '*': '' }}</label>
+              </p-floatlabel>
+              <p-message *ngIf="form.get(field.selector)?.hasError('notMatch')" severity="error" variant="simple">
+                Las contraseñas no coinciden.
+              </p-message>
+            </ng-container>
+
+            <!-- InputMask -->
+            <ng-container *ngIf="field.type === 'inputmask'">
+              <p-floatlabel class="mt-4 mb-1">
+                <p-inputMask [pTooltip]="field.tooltip" tooltipPosition="top" [mask]="field.mask"
+                  formControlName="{{ toControlName(field.selector) }}"
+                  [class.p-invalid]="isInvalid(toControlName(field.selector))" class="w-full" />
+                <label for="{{ field.label }}">
+                  {{ field.label }}{{ field.required ? '*' : '' }}
+                </label>
+              </p-floatlabel>
+            </ng-container>
+
+            <!-- ToggleButton -->
+            <ng-container *ngIf="field.type === 'togglebutton'">
+              <div class="mt-4 mb-1">
+                <p-togglebutton [pTooltip]="field.tooltip" tooltipPosition="top" [onLabel]="'Activo'"
+                  [offLabel]="'Inactivo'" [onIcon]="'pi pi-check'" [offIcon]="'pi pi-times'" class="w-full"
+                  formControlName="{{ toControlName(field.selector) }}"
+                  [class.p-invalid]="isInvalid(toControlName(field.selector))" />
+              </div>
+            </ng-container>
+
+            <!-- Mensajes -->
+            <p-message *ngIf="form.get(field.selector)?.hasError('exists')" severity="warn">
+              Ya existe un registro con este valor
+            </p-message>
+
+            <p-message class="message-error" *ngIf="isInvalid(toControlName(field.selector))" severity="error"
+              variant="simple">
+              {{ field.label }} es requerido.
+            </p-message>
+          </div>
+        </ng-container>
+      </div>
+    </form>
+
+    <!-- Footer -->
+    <ng-template #footer>
+      <p-button label="Cancelar" [raised]="true" [text]="true" severity="secondary" (click)="closeDialog()" />
+      <p-button label="Guardar Cambios" [raised]="true" severity="primary" (click)="onSubmit()"
+        [disabled]="!this.form.valid" />
+    </ng-template>
+  </p-dialog>
+</div>

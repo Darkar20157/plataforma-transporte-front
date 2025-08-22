@@ -1,0 +1,64 @@
+:host {
+    display: block;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    min-height: 100vh;
+    background: #f8f9fa;
+}
+
+.main-content {
+    margin-left: 280px;
+    margin-top: 70px;
+    min-height: calc(100vh - 70px);
+    transition: margin-left 0.3s ease;
+
+    &.sidebar-collapsed {
+        margin-left: 70px;
+    }
+
+    .content-wrapper {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+
+.mobile-menu-trigger {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1000;
+
+    ::ng-deep .p-button {
+        width: 56px;
+        height: 56px;
+        background: var(--primary-color);
+        border: none;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+        &:hover {
+            background: var(--primary-600);
+            transform: scale(1.05);
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        margin-top: 70px;
+
+        &.sidebar-collapsed {
+            margin-left: 0;
+        }
+    }
+}
+
+:host-context(.dark) {
+    .app-container {
+        background: #0f172a;
+    }
+}

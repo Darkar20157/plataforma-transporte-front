@@ -1,0 +1,663 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--p-content-background);
+  border-bottom: 1px solid var(--p-content-border-color);
+  height: 4rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+  &-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  &-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    max-width: 600px;
+    margin: 0 2rem;
+  }
+
+  &-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+}
+
+.company-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+
+  .logo-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .company-name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--p-primary-color);
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+
+    &.hidden {
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+    }
+  }
+}
+
+// Search Modal/Dropdown
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  // Estilos específicos para el botón de búsqueda activo
+  .search-trigger {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--p-surface-100) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+
+    // Estilos normales del icono
+    ::ng-deep .p-button-icon {
+      color: var(--p-text-color) !important;
+      transition: color 0.3s ease;
+    }
+
+    &:hover:not(.active) {
+      background: var(--p-primary-50) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      
+      ::ng-deep .p-button-icon {
+        color: var(--p-primary-color) !important;
+      }
+    }
+
+    &.active {
+      background: var(--p-primary-color) !important;
+      color: white !important;
+      box-shadow: 0 4px 16px rgba(var(--p-primary-color-rgb), 0.3);
+      
+      // Forzar color blanco del icono cuando está activo
+      ::ng-deep .p-button-icon {
+        color: white !important;
+      }
+      
+      // Asegurar que el hover mantenga el color blanco cuando está activo
+      &:hover ::ng-deep .p-button-icon {
+        color: white !important;
+      }
+    }
+
+    // Asegurar que cuando no está activo, vuelva a los estilos normales
+    &:not(.active) {
+      background: var(--p-surface-100) !important;
+      
+      ::ng-deep .p-button-icon {
+        color: var(--p-primary-color) !important;
+      }
+    }
+  }
+}
+
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rem;
+  max-width: 90vw;
+  background: var(--p-content-background);
+  border: 1px solid var(--p-content-border-color);
+  border-radius: 12px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+  z-index: 1001;
+  animation: searchDropdownSlide 0.3s ease-out;
+  backdrop-filter: blur(10px);
+  // Asegurar que el dropdown capture los eventos de click
+  pointer-events: auto;
+
+  .search-header {
+    padding: 1.25rem 1.5rem 1rem 1.5rem;
+    border-bottom: 1px solid var(--p-content-border-color);
+
+    .search-input-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      .search-icon {
+        position: absolute;
+        left: 1rem;
+        color: var(--p-text-muted-color);
+        font-size: 1.1rem;
+        z-index: 2;
+        pointer-events: none; // Permitir que el click pase al input
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 0.875rem 1rem 0.875rem 3rem;
+        border: 2px solid var(--p-surface-200);
+        border-radius: 8px;
+        background: var(--p-surface-50);
+        color: var(--p-text-color);
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+        // Asegurar que el input sea clickeable
+        pointer-events: auto;
+        cursor: text;
+
+        &:focus {
+          border-color: var(--p-primary-color);
+          background: var(--p-content-background);
+          box-shadow: 0 0 0 3px rgba(var(--p-primary-color-rgb), 0.1);
+        }
+
+        &::placeholder {
+          color: var(--p-text-muted-color);
+        }
+      }
+    }
+  }
+
+  .search-content {
+    padding: 1rem;
+    max-height: 20rem;
+    overflow-y: auto;
+    // Mejorar el scroll
+    scrollbar-width: thin;
+    scrollbar-color: var(--p-surface-300) transparent;
+
+    // Webkit scrollbar personalizado
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--p-surface-300);
+      border-radius: 3px;
+
+      &:hover {
+        background: var(--p-surface-400);
+      }
+    }
+
+    .search-suggestions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .suggestion-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--p-text-muted-color);
+
+        &:hover {
+          background: var(--p-surface-100);
+          color: var(--p-text-color);
+        }
+
+        i {
+          font-size: 1rem;
+          width: 1.25rem;
+          text-align: center;
+          color: var(--p-primary-color);
+        }
+
+        .suggestion-text {
+          flex: 1;
+          font-size: 0.9rem;
+        }
+
+        .suggestion-shortcut {
+          font-size: 0.75rem;
+          color: var(--p-text-muted-color);
+          background: var(--p-surface-200);
+          padding: 0.25rem 0.5rem;
+          border-radius: 4px;
+        }
+      }
+    }
+
+    .search-empty {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--p-text-muted-color);
+
+      i {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  .search-footer {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--p-content-border-color);
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--p-text-muted-color);
+
+    .search-tip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .shortcut-key {
+        background: var(--p-surface-200);
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+    }
+  }
+}
+
+// Botones circulares del navbar
+.navbar-right {
+  .p-button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+.mode-toggle {
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: rotate(15deg) translateY(-2px);
+  }
+}
+
+.user-avatar {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+
+  &:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Drawer mejorado para móviles
+.theme-config {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+  height: 100%;
+  overflow-y: auto;
+
+  .config-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--p-text-color);
+    margin: 0;
+
+    i {
+      color: var(--p-primary-color);
+    }
+  }
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .color-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 2px solid var(--p-content-border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+
+    &:hover {
+      border-color: var(--p-primary-color);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    &.selected {
+      border-color: var(--p-primary-color);
+      background: var(--p-primary-50);
+    }
+
+    .color-preview {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .color-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .color-name {
+        font-weight: 600;
+        color: var(--p-text-color);
+        font-size: 1rem;
+      }
+
+      .color-description {
+        font-size: 0.875rem;
+        color: var(--p-text-muted-color);
+      }
+    }
+
+    .color-check {
+      color: var(--p-primary-color);
+      font-size: 1.5rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+  }
+
+  .surface-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .surface-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 2px solid var(--p-content-border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+
+    &:hover {
+      border-color: var(--p-primary-color);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    &.selected {
+      border-color: var(--p-primary-color);
+      background: var(--p-primary-50);
+    }
+
+    .surface-preview {
+      display: flex;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+
+      .surface-light,
+      .surface-dark {
+        flex: 1;
+      }
+
+      .surface-light {
+        border-right: 1px solid rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .surface-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .surface-name {
+        font-weight: 600;
+        color: var(--p-text-color);
+        font-size: 1rem;
+      }
+
+      .surface-description {
+        font-size: 0.875rem;
+        color: var(--p-text-muted-color);
+      }
+    }
+
+    .surface-check {
+      color: var(--p-primary-color);
+      font-size: 1.5rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+  }
+
+  .preset-select {
+    .p-select {
+      width: 100%;
+      height: 3rem;
+    }
+  }
+
+  .mode-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+
+    .mode-button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1.25rem 0.75rem;
+      border: 2px solid var(--p-content-border-color);
+      border-radius: 12px;
+      background: var(--p-content-background);
+      color: var(--p-text-color);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.875rem;
+
+      &:hover {
+        border-color: var(--p-primary-color);
+        transform: translateY(-1px);
+      }
+
+      &.active {
+        border-color: var(--p-primary-color);
+        background: var(--p-primary-50);
+        color: var(--p-primary-color);
+      }
+
+      i {
+        font-size: 1.5rem;
+      }
+
+      span {
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Animaciones
+@keyframes searchDropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 1rem;
+
+    &-left {
+      gap: 1rem;
+    }
+
+    &-center {
+      margin: 0 1rem;
+    }
+
+    &-right {
+      gap: 0.5rem;
+
+      .p-button {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+    }
+  }
+
+  .company-name {
+    font-size: 1.1rem;
+  }
+
+  .search-dropdown {
+    width: calc(100vw - 4.5rem);
+    left: -8rem;
+    transition: all 5s ease-out;
+    transform: none;
+  }
+
+  // Drawer más ancho en móviles
+  .p-drawer {
+    .p-drawer-content {
+      width: 100vw !important;
+      max-width: 400px !important;
+    }
+  }
+
+  .theme-config {
+    padding: 1.5rem;
+
+    .color-grid,
+    .surface-grid {
+      gap: 1rem;
+    }
+
+    .color-card,
+    .surface-card {
+      padding: 1.25rem;
+    }
+
+    .mode-buttons {
+      gap: 1rem;
+
+      .mode-button {
+        padding: 1.5rem 1rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.5rem 0.75rem;
+
+    &-center {
+      margin: 0 0.5rem;
+    }
+  }
+
+  .search-dropdown {
+    width: calc(100vw - 0.5rem);
+    left: -20vw;
+    transform: none;
+  }
+
+  .navbar-right {
+    .p-button {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+
+  // Drawer a pantalla completa en móviles pequeños
+  .p-drawer {
+    .p-drawer-content {
+      width: 100vw !important;
+      max-width: none !important;
+    }
+  }
+}
+
+.w-full {
+  width: 100%;
+}

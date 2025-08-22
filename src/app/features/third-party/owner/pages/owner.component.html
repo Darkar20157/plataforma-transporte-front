@@ -1,0 +1,39 @@
+<div class="client-page">
+  <!-- Header de la página -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Gestión de Propietarios</h2>
+        <p>Administra todos los propietarios de tu flota de transporte</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="card" style="margin-bottom: 4vh !important;">
+      <!-- Toolbar -->
+      <app-toolbar (dialogAddForm)="open()" (exportClicked)="onExport()"></app-toolbar>
+      <!-- Datatable -->
+      <app-datatable [data]="owners" [totalRecords]="totalRecords" [datatableField]="datatableField"
+        [activityUser]="activityUser" [type]="'propietarios'" (lazyLoad)="loadOwners($event)"
+        (dialogEditForm)="edit($event)" (dialogViewData)="view($event)" (dialogDeleteData)="delete($event)"
+        (dialogDocumentData)="upload($event)" />
+      <!-- Add -->
+      <app-dialog-add [fields]="fields" [type]="'Propietarios'" (formSubmittedEvent)="handleFormSubmit($event)"
+        (typeDocumentChanged)="handleTypeDocumentChange($event)"
+        (blurEvent)="handleFieldAddBlur($event)"></app-dialog-add>
+      <!-- Edit -->
+      <app-dialog-edit [fields]="fields" [type]="'Propietarios'" (formEditedSubmittedEvent)="handleFormEditSubmit($event)"
+        (typeDocumentChanged)="handleTypeDocumentChange($event)" [dataToEditSignal]="selectedOwner"
+        [typeThirdPartyIdSignal]="selectedTypeThirdParty" [pathAvatar]="pathAvatar" (blurEvent)="handleFieldEditBlur($event)"
+        (fileUploadSubmitted)="handleUploadFile($event)" />
+
+      <app-dialog-view [dataView]="dataView" [dataToView]="dataToView" [type]="'Propietarios'" [pathAvatar]="pathAvatar"></app-dialog-view>
+
+      <app-dialog-document [fieldsForm]="fieldsDocument" [type]="'Documentos Conductor'"
+        [typeThirdPartyIdSignal]="selectedTypeThirdParty" [dataToDocumentSignal]="selectedOwnerByDocument"
+        (onSubmitDocument)="handleDocumentSubmit($event)"></app-dialog-document>
+
+      <p-confirmdialog></p-confirmdialog>
+    </div>
+  </div>
+</div>

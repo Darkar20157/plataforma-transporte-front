@@ -1,0 +1,47 @@
+.modern-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); // Fuerza 2 columnas iguales
+  gap: 1rem;
+}
+
+
+.modern-card {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 1rem;
+  background-color: var(--p-primary-color); // color primario
+  color: white;
+  box-shadow: 0 4px 6px rgba(42, 42, 42, 0.2);
+  transition: transform 0.2s ease;
+  margin: 0.25rem;
+
+  &:hover {
+    transform: translateY(-4px);
+    background-color: var(--p-primary-color); // puedes oscurecer si prefieres
+  }
+
+  .icon-container {
+    font-size: 1.8rem;
+    margin-right: 1rem;
+    flex-shrink: 0;
+  }
+
+  .text-content {
+    display: flex;
+    flex-direction: column;
+
+    .field-name {
+      font-weight: bold;
+      font-size: 0.95rem;
+      opacity: 0.85;
+      font-style: italic;
+    }
+
+    .field-value {
+      font-size: 1rem;
+      margin-top: 0.25rem;
+      word-break: break-word;
+    }
+  }
+}

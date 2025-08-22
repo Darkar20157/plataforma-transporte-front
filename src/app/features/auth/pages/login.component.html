@@ -1,0 +1,78 @@
+<p-toast></p-toast>
+<div class="bg-linear">
+    <div class="container">
+        <!-- Sección de presentación -->
+        <div class="presentation">
+            <p-image [width]="'100%'" src="assets/logo-final.webp"
+                alt="Transportes Rey León"></p-image>
+
+            <h1>
+                <span class="bg-gradient-text">Bienvenido a</span>
+                <span class="bg-gradient-gold"> Rey León</span>
+            </h1>
+
+            <p>
+                Tu plataforma de confianza para servicios de transporte especial.
+                Accede a tu cuenta para gestionar tus servicios.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <span class="icon">👤</span> FUEC
+                </div>
+                <div class="feature">
+                    <span class="icon">🚗</span> Mantenimiento de Vehiculos
+                </div>
+                <div class="feature">
+                    <span class="icon">🔒</span> PEVS
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de login -->
+        <div class="card-login">
+            <div class="card">
+                <h2>Iniciar Sesión</h2>
+                <p>Ingresa tus credenciales para acceder</p>
+                <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+                    <!-- Usuario -->
+                    <div class="field">
+                        <p-floatlabel>
+                            <p-iconfield>
+                                <p-inputicon class="pi pi-user" />
+                                <input class="w-100" pInputText id="username" name="username" [(ngModel)]="username"
+                                    required autocomplete="username" />
+                            </p-iconfield>
+                            <label for="username">Usuario / Correo electrónico</label>
+                        </p-floatlabel>
+                    </div>
+
+                    <!-- Contraseña -->
+                    <div class="field">
+                        <p-floatLabel>
+                            <p-iconfield>
+                                <p-inputicon class="pi pi-lock" />
+                                <p-password inputId="password" name="password" [(ngModel)]="password" toggleMask
+                                    required autocomplete="current-password"></p-password>
+                            </p-iconfield>
+                            <label for="password">Contraseña</label>
+                        </p-floatLabel>
+                    </div>
+
+                    <!-- Recordarme -->
+                    <div class="field">
+                        <p-checkbox inputId="rememberMe" name="rememberMe" [(ngModel)]="rememberMe"
+                            binary="true"></p-checkbox>
+                        <label for="rememberMe" class="ml-2"> Recordarme </label>
+                    </div>
+
+                    <!-- Botón de enviar -->
+                    <button type="submit" class="btn-gradient-dark" [disabled]="!loginForm.valid">
+                        Iniciar Sesión
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,219 @@
+// Variables opcionales
+$gradient-dark: linear-gradient(to right, #394657, #192231);
+$gradient-gold: linear-gradient(to right, #e3ac1f, #f59e0b);
+
+// Reset general
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff;
+}
+
+::ng-deep .p-password {
+  width: 100%;
+}
+
+::ng-deep .p-password input {
+  width: 100%;
+}
+
+// Fondo punteado
+.bg-linear {
+  width: 100%;
+  height: 100vh;
+  background-image: radial-gradient(#fad79b 2px, transparent 2px);
+  background-size: 50px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+  }
+}
+
+// Contenedor principal
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  width: 90%;
+  max-width: 1200px;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    text-align: center;
+
+    .presentation,
+    .card-login {
+      padding: 1rem;
+    }
+
+    .features {
+      align-items: center;
+    }
+  }
+}
+
+// Parte izquierda: Presentación
+.presentation {
+  padding: 3rem;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #394657;
+    margin-bottom: 2rem;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); // 3 columnas por defecto
+    gap: 1rem;
+
+    @media (max-width: 992px) {
+      grid-template-columns: repeat(2, 1fr); // 2 columnas en tablets
+    }
+
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr; // 1 columna en móviles
+    }
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    color: #333;
+    background-color: #f9f9f9;
+    padding: 0.8rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s;
+    cursor: default;
+
+    &:hover {
+      background-color: #f1f1f1;
+    }
+
+    .icon {
+      font-size: 1.2rem;
+      background-color: #f2f4f7;
+      padding: 0.5rem;
+      border-radius: 50%;
+    }
+  }
+}
+
+
+// Parte derecha: Tarjeta de login
+.card-login .card {
+  background: #fff;
+  padding: 3rem;
+  border-radius: 1rem;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+  }
+
+  form {
+    .field {
+      margin-top: 2.5rem;
+      margin-bottom: 2rem
+    }
+
+    button[type="submit"] {
+      @extend .btn-gradient-dark;
+    }
+  }
+
+  .divider {
+    text-align: center;
+    margin: 1.5rem 0;
+    color: #888;
+  }
+
+  .social-login {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    .social {
+      flex: 1;
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+  }
+
+  .register {
+    text-align: center;
+    font-size: 0.9rem;
+
+    a {
+      text-decoration: none;
+    }
+  }
+}
+
+// Utilidades de gradiente
+.bg-gradient-text {
+  background: $gradient-dark;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-gold {
+  background: $gradient-gold;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.link-gradient-gold {
+  background: $gradient-gold;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+
+.btn-gradient-dark {
+  background: $gradient-dark;
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.3s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}

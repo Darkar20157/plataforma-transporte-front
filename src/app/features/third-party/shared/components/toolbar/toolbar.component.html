@@ -1,0 +1,14 @@
+
+    <p-toast />
+    <p-toolbar styleClass="custom-toolbar mb-6">
+        <ng-template #start>
+            <p-button class="mr-2" label="Nuevo" icon="pi pi-plus" (onClick)="openNew()" size="small" />
+            <!-- <p-button severity="danger" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" /> -->
+             <p-button class="ml-2" severity="danger" label="Eliminar" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" size="small" />
+        </ng-template>
+
+        <ng-template #end>
+            <p-fileUpload class="mr-2 inline-block" mode="basic" accept="image/*" [maxFileSize]="1000000" label="Import" chooseLabel="Import" auto customUpload [chooseButtonProps]="{ severity: 'secondary', size: 'small' }" />
+            <p-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="emitExport($event)" size="small" />
+        </ng-template>
+    </p-toolbar>

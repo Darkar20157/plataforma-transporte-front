@@ -1,0 +1,74 @@
+<p-dialog [(visible)]="visible" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '50vw', 'max-height': '80vh' }" [contentStyle]="{ 'overflow-y': 'auto', 'max-height': '65vh' }"
+    [draggable]="false" [resizable]="false" (onHide)="closeDialog()">
+
+    <ng-template #header>
+        <div class="inline-flex items-center justify-center gap-2">
+            <span class="font-bold whitespace-nowrap">Ver datos {{ type }}</span>
+        </div>
+    </ng-template>
+
+    <!-- Vista Desktop (con Splitter) -->
+    <p-splitter *ngIf="!isMobile()" layout="horizontal" [style]="{ height: '500px', 'overflow-y': 'auto' }"
+        class="mb-8">
+        <ng-template #panel *ngFor="let row of dataView">
+            <div class="p-2 w-full h-full" style="max-height: 100%; overflow-y: auto;">
+                <p-fieldset>
+                    <ng-template #header>
+                        <div class="flex items-center gap-2 px-2">
+                            <p-avatar [image]="pathFile + '/' + path" shape="circle" *ngIf="path" />
+                            <p-avatar [label]="getFullName().charAt(0)" shape="circle" *ngIf="!path" />
+                            <span class="font-bold">{{ getFullName() }}</span>
+                        </div>
+                    </ng-template>
+                    <div class="modern-view-grid">
+                        <ng-container *ngFor="let item of row.selectors">
+                            <div class="modern-card"
+                                *ngIf="data?.[item.selector] !== null && data?.[item.selector] !== undefined && data?.[item.selector] !== ''">
+                                <div class="icon-container">
+                                    <i [ngClass]="getIconClass(item.selector)"></i>
+                                </div>
+                                <div class="text-content">
+                                    <div class="field-name">{{ item.name }}</div>
+                                    <div class="field-value">{{ data?.[item.selector] }}</div>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+
+                </p-fieldset>
+            </div>
+        </ng-template>
+    </p-splitter>
+
+    <!-- Vista Mobile (sin Splitter) -->
+    <div *ngIf="isMobile()" class="flex flex-col gap-4">
+        <div *ngFor="let row of dataView">
+            <p-fieldset>
+                <ng-template #header>
+                    <div class="flex items-center gap-2 px-2">
+                        <p-avatar [image]="pathFile + path" shape="circle" *ngIf="path" />
+                        <p-avatar [label]="getFullName().charAt(0)" shape="circle" *ngIf="!path" />
+                        <span class="font-bold">{{ getFullName() }}</span>
+                    </div>
+                </ng-template>
+
+                <div class="modern-view-grid"> <!-- AQUÍ va el grid una sola vez -->
+                    <ng-container *ngFor="let item of row.selectors">
+                        <div class="modern-card"
+                            *ngIf="data?.[item.selector] !== null && data?.[item.selector] !== undefined && data?.[item.selector] !== ''">
+                            <div class="icon-container">
+                                <i [ngClass]="getIconClass(item.selector)"></i>
+                            </div>
+                            <div class="text-content">
+                                <div class="field-name">{{ item.name }}</div>
+                                <div class="field-value">{{ data?.[item.selector] }}</div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+
+            </p-fieldset>
+        </div>
+    </div>
+</p-dialog>

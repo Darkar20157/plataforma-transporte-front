@@ -1,0 +1,40 @@
+<p-toast />
+<div class="card">
+    <br>
+    <p-toolbar>
+        <ng-template #start>
+            <p-iconfield iconPosition="left">
+                <p-inputicon class="pi pi-search" />
+                <input type="text" pInputText placeholder="Buscar" [(ngModel)]="searchValue" (input)="onSearchData()" />
+            </p-iconfield>
+        </ng-template>
+        <ng-template #end>
+
+            <app-button-chip label="Todos" color="primary" value="all" [(selectedValue)]="selectedStatus">
+            </app-button-chip>
+
+            <app-button-chip label="Completo" color="success" value="complete" [(selectedValue)]="selectedStatus">
+            </app-button-chip>
+
+            <app-button-chip label="Incompleto" color="warn" value="incomplete" [(selectedValue)]="selectedStatus">
+            </app-button-chip>
+
+            <app-button-chip label="Vencido" color="danger" value="defeated" [(selectedValue)]="selectedStatus">
+            </app-button-chip>
+        </ng-template>
+    </p-toolbar>
+    <br>
+    <p-toolbar>
+        <ng-template #start>
+            <p-iconfield iconPosition="left">
+                <small>Mostrando 6 de 12 vehículos</small>
+            </p-iconfield>
+        </ng-template>
+        <ng-template #end>
+            <small>Página 1 de 2</small>
+        </ng-template>
+    </p-toolbar>
+</div>
+<div class="w-full flex justify-content-end mt-5 mb-5">
+    <p-button icon="pi pi-plus" label="Agregar Vehiculo" (onClick)="openNew()"></p-button>
+</div>

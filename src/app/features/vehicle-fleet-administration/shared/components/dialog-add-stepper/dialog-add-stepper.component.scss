@@ -1,0 +1,21 @@
+.flex-col {
+    flex-direction: column;
+}
+.justify-between {
+    justify-content: space-between;
+}
+.justify-around {
+    justify-content: space-around;   
+}
+::ng-deep .p-message .p-message-text {
+  font-size: 10px;
+  font-style: italic;
+}
+
+::ng-deep .p-inputmask {
+  width: 100%;
+}
+
+::ng-deep .p-datepicker {
+  width: 100%;
+}

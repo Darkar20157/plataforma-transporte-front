@@ -1,0 +1,165 @@
+<nav class="navbar">
+  <div class="navbar-left">
+    <p-button [text]="true" [rounded]="true" icon="pi pi-bars" (onClick)="toggleSidebar()"
+      class="menu-toggle hide-mobile" />
+
+    <div class="company-logo">
+      <img src="assets/icons/logo.svg" alt="Company Logo" class="logo-img">
+    </div>
+  </div>
+
+  <div class="navbar-center">
+    <div class="search-container">
+      <p-button [text]="true" [rounded]="true" icon="pi pi-search" (onClick)="toggleSearch()" class="search-trigger"
+        [class.active]="searchExpanded()" />
+
+      <!-- Search Dropdown Modal -->
+      <div class="search-dropdown" *ngIf="searchExpanded()" (click)="onDropdownClick($event)">
+        <div class="search-header">
+          <div class="search-input-container">
+            <i class="pi pi-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Buscar páginas, clientes, vehículos..."
+              [(ngModel)]="searchQuery" (input)="onSearchInput($event)" (click)="$event.stopPropagation()"
+              #searchInput />
+          </div>
+        </div>
+
+        <div class="search-content">
+          <div class="search-suggestions" *ngIf="searchSuggestions.length > 0">
+            <div *ngFor="let suggestion of searchSuggestions" class="suggestion-item"
+              (click)="selectSuggestion(suggestion)">
+              <i [class]="suggestion.icon"></i>
+              <span class="suggestion-text">{{ suggestion.text }}</span>
+              <span class="suggestion-shortcut" *ngIf="suggestion.shortcut">{{ suggestion.shortcut }}</span>
+            </div>
+          </div>
+
+          <div class="search-empty" *ngIf="searchSuggestions.length === 0 && searchQuery">
+            <i class="pi pi-search"></i>
+            <p>No se encontraron resultados para "{{ searchQuery }}"</p>
+          </div>
+
+          <div class="search-suggestions" *ngIf="!searchQuery">
+            <div *ngFor="let suggestion of defaultSuggestions" class="suggestion-item"
+              (click)="selectSuggestion(suggestion)">
+              <i [class]="suggestion.icon"></i>
+              <span class="suggestion-text">{{ suggestion.text }}</span>
+              <span class="suggestion-shortcut" *ngIf="suggestion.shortcut">{{ suggestion.shortcut }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-footer">
+          <div class="search-tip">
+            <span>Presiona</span>
+            <span class="shortcut-key">ESC</span>
+            <span>para cerrar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbar-right">
+    <!-- Botón para mostrar/ocultar dock en móviles -->
+    <p-button [text]="true" [rounded]="true" [icon]="dockVisible() ? 'pi pi-eye-slash' : 'pi pi-eye'"
+      (onClick)="toggleDockVisibility()" class="dock-toggle hide-desktop"
+      [title]="dockVisible() ? 'Ocultar dock' : 'Mostrar dock'" />
+
+    <p-button [text]="true" [rounded]="true" icon="pi pi-palette" (onClick)="themeDrawerVisible.set(true)"
+      class="theme-toggle" />
+
+    <p-button [text]="true" [rounded]="true" [icon]="getModeIcon()" (onClick)="toggleThemeMode()" class="mode-toggle" />
+
+    <p-avatar image="https://www.svgrepo.com/show/75578/avatar.svg" shape="circle" size="normal" class="user-avatar" />
+  </div>
+</nav>
+
+<!-- Overlay para cerrar search - Removido el overlay que causaba problemas -->
+
+<p-drawer [(visible)]="themeDrawerVisible" position="right"
+  [style]="{ width: isMobile() ? '100vw' : '28rem', maxWidth: isMobile() ? 'none' : '400px' }"
+  header="Configuración de Tema" [modal]="true" [dismissible]="true">
+  <div class="theme-config">
+    <!-- Colores Primarios -->
+    <div class="config-section">
+      <h4 class="section-title">
+        <i class="pi pi-palette"></i>
+        Color Primario
+      </h4>
+      <div class="color-grid">
+        <div *ngFor="let color of primaryColors" class="color-card"
+          [class.selected]="isPrimaryColorSelected(color.value)" (click)="selectPrimaryColor(color.value)">
+          <div class="color-preview" [style.background-color]="color.color"></div>
+          <div class="color-info">
+            <span class="color-name">{{ color.name }}</span>
+            <span class="color-description">{{ color.description }}</span>
+          </div>
+          <i class="pi pi-check color-check" *ngIf="isPrimaryColorSelected(color.value)"></i>
+        </div>
+      </div>
+    </div>
+
+    <p-divider />
+
+    <!-- Superficies -->
+    <div class="config-section">
+      <h4 class="section-title">
+        <i class="pi pi-image"></i>
+        Superficie
+      </h4>
+      <div class="surface-grid">
+        <div *ngFor="let surface of surfaces" class="surface-card" [class.selected]="isSurfaceSelected(surface.value)"
+          (click)="selectSurface(surface.value)">
+          <div class="surface-preview">
+            <div class="surface-light" [style.background-color]="surface.lightColor"></div>
+            <div class="surface-dark" [style.background-color]="surface.darkColor"></div>
+          </div>
+          <div class="surface-info">
+            <span class="surface-name">{{ surface.name }}</span>
+            <span class="surface-description">{{ surface.description }}</span>
+          </div>
+          <i class="pi pi-check surface-check" *ngIf="isSurfaceSelected(surface.value)"></i>
+        </div>
+      </div>
+    </div>
+
+    <p-divider />
+
+    <!-- Preset -->
+    <div class="config-section">
+      <h4 class="section-title">
+        <i class="pi pi-cog"></i>
+        Preset de Diseño
+      </h4>
+      <p-dropdown [options]="presets" [(ngModel)]="themeConfigSignal().preset" (onChange)="updatePreset($event)"
+        optionLabel="label" optionValue="value" class="w-full preset-select" placeholder="Seleccionar preset" />
+    </div>
+
+    <p-divider />
+
+    <!-- Modo de Tema -->
+    <div class="config-section">
+      <h4 class="section-title">
+        <i class="pi pi-sun"></i>
+        Modo de Tema
+      </h4>
+      <div class="mode-buttons">
+        <button class="mode-button" [class.active]="themeConfigSignal().mode === 'light'"
+          (click)="setThemeMode('light')">
+          <i class="pi pi-sun"></i>
+          <span>Claro</span>
+        </button>
+        <button class="mode-button" [class.active]="themeConfigSignal().mode === 'dark'" (click)="setThemeMode('dark')">
+          <i class="pi pi-moon"></i>
+          <span>Oscuro</span>
+        </button>
+        <button class="mode-button" [class.active]="themeConfigSignal().mode === 'system'"
+          (click)="setThemeMode('system')">
+          <i class="pi pi-desktop"></i>
+          <span>Sistema</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</p-drawer>

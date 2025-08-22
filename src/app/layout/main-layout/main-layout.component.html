@@ -1,0 +1,11 @@
+<div class="layout-container">
+  <app-navbar />
+  <div class="layout-content">
+    <app-sidebar />
+    <main class="main-content" [class.sidebar-collapsed]="sidebarCollapsedSignal()">
+      <div class="content-wrapper">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>

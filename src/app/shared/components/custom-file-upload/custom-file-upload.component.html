@@ -1,0 +1,31 @@
+<div class="upload-container">
+    <div class="upload-box">
+        <div class="upload-icon"><i class="pi pi-upload"></i></div>
+        <p><strong>Selecciona archivos o arrástralos aquí</strong></p>
+        <p class="file-types">PDF/WEBP hasta 5MB</p>
+        <label class="upload-button">
+            <input type="file" accept="application/pdf, image/webp" (change)="onFileSelected($event)" hidden
+                [disabled]="buttonDisabled" />
+
+            Examinar archivos
+        </label>
+    </div>
+
+    <div class="progress-section" *ngIf="uploadProgress > 0 && uploadProgress < 100">
+        <p>Subiendo archivo...</p>
+        <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+        </div>
+        <p>{{ uploadProgress }}%</p>
+    </div>
+
+    <!-- Pantalla de carga tipo overlay -->
+    <div class="overlay" *ngIf="isUploading">
+        <div class="spinner"></div>
+        <p>Subiendo "{{ fileName }}"...</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+    </div>
+</div>

@@ -1,0 +1,153 @@
+<!-- Sidebar para desktop y tablet -->
+<aside class="sidebar desktop-sidebar" [class.collapsed]="sidebarCollapsedSignal()">
+  <div class="sidebar-content">
+    <div class="sidebar-menu">
+      <div *ngFor="let heading of menuSidebar; let headingIndex = index" 
+           class="menu-section"
+           [class.expanded]="isSectionExpanded(headingIndex)"
+           (mouseenter)="onSectionHover(headingIndex)"
+           (mouseleave)="onSectionLeave()">
+        
+        <!-- Header de sección - Modo normal -->
+        <div class="section-header" 
+             *ngIf="!sidebarCollapsedSignal()"
+             [class.clickable]="sidebarCollapsedSignal()"
+             (click)="toggleSection(headingIndex, $event)">
+          <i [class]="heading.icon" class="section-icon"></i>
+          <span class="section-title">
+            {{ heading.heading }}
+          </span>
+        </div>
+
+        <!-- Header de sección - Modo colapsado -->
+        <div class="section-header-collapsed" 
+             *ngIf="sidebarCollapsedSignal()"
+             (click)="toggleSection(headingIndex, $event)"
+             [title]="heading.heading">
+          <i [class]="heading.icon" class="section-icon-collapsed"></i>
+        </div>
+
+        <!-- Menú expandido para modo normal -->
+        <div class="menu-items" *ngIf="!sidebarCollapsedSignal()">
+          <div *ngFor="let menuItem of heading.menu; let menuIndex = index" 
+               class="menu-item">
+            
+            <button 
+              class="menu-item-button"
+              [class.active]="menuItem.active"
+              (click)="toggleMenuItem(headingIndex, menuIndex)">
+              <span class="menu-item-text">
+                {{ menuItem.text }}
+              </span>
+              <i class="pi pi-chevron-down menu-item-arrow" 
+                 [class.rotated]="menuItem.active"></i>
+            </button>
+
+            <div class="submenu" 
+                 [class.expanded]="menuItem.active">
+              <a *ngFor="let subItem of menuItem.subMenu" 
+                 [routerLink]="subItem.route"
+                 routerLinkActive="active"
+                 class="submenu-item">
+                <i [class]="subItem.icon" class="submenu-icon"></i>
+                <span class="submenu-text">
+                  {{ subItem.text }}
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown para modo colapsado -->
+        <div class="collapsed-dropdown"
+             *ngIf="sidebarCollapsedSignal() && isSectionExpanded(headingIndex)"
+             (click)="$event.stopPropagation()">
+          <div class="dropdown-header">
+            <i [class]="heading.icon"></i>
+            <span>{{ heading.heading }}</span>
+          </div>
+          <div class="dropdown-content">
+            <div *ngFor="let menuItem of heading.menu; let menuIndex = index" 
+                 class="dropdown-menu-item">
+              
+              <button 
+                class="dropdown-menu-button"
+                [class.active]="menuItem.active"
+                (click)="toggleMenuItem(headingIndex, menuIndex)">
+                <span>{{ menuItem.text }}</span>
+                <i class="pi pi-chevron-down" 
+                   [class.rotated]="menuItem.active"></i>
+              </button>
+
+              <div class="dropdown-submenu" *n 
+                   [class.expanded]="menuItem.active">
+                <a *ngFor="let subItem of menuItem.subMenu" 
+                   [routerLink]="subItem.route"
+                   routerLinkActive="active"
+                   class="dropdown-submenu-item"
+                   (click)="onSubmenuItemClick(headingIndex)">
+                  <i [class]="subItem.icon"></i>
+                  <span>{{ subItem.text }}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="footer-button" 
+              [title]="sidebarCollapsedSignal() ? 'Configuraciones' : ''">
+        <i class="pi pi-cog"></i>
+        <span [class.hidden]="sidebarCollapsedSignal()">Configuraciones</span>
+      </button>
+      <button class="footer-button" (click)="logout()"
+              [title]="sidebarCollapsedSignal() ? 'Cerrar Sesión' : ''">
+        <i class="pi pi-sign-out"></i>
+        <span [class.hidden]="sidebarCollapsedSignal()">Cerrar Sesión</span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- Dock para móviles -->
+<div class="mobile-dock" [class.hidden]="!dockVisible">
+  <div class="dock-items">
+    <div *ngFor="let heading of menuSidebar; let headingIndex = index">
+      <div *ngFor="let menuItem of heading.menu; let menuIndex = index" 
+           class="dock-item"
+           [class.active]="menuItem.active && isMobileMenuExpanded(headingIndex, menuIndex)"
+           (click)="toggleMobileMenuItem(headingIndex, menuIndex)"
+           [title]="menuItem.text">
+        <i [class]="menuItem.icon" class="dock-icon"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dropdown móvil -->
+<div class="mobile-dropdown" 
+     *ngIf="activeMobileMenu && dockVisible"
+     (click)="$event.stopPropagation()">
+  <div class="dropdown-header">
+    <i [class]="activeMobileMenu.icon"></i>
+    <span>{{ activeMobileMenu.text }}</span>
+  </div>
+  <div class="dropdown-content">
+    <a *ngFor="let subItem of activeMobileMenu.subMenu" 
+       [routerLink]="subItem.route"
+       routerLinkActive="active"
+       class="dropdown-submenu-item"
+       (click)="closeMobileMenu()">
+      <i [class]="subItem.icon"></i>
+      <span>{{ subItem.text }}</span>
+    </a>
+  </div>
+</div>
+
+<!-- Overlay para cerrar dropdowns -->
+<div class="sidebar-overlay" 
+     *ngIf="shouldShowOverlay || (activeMobileMenu && dockVisible)"
+     (click)="onOverlayClick()">
+</div>

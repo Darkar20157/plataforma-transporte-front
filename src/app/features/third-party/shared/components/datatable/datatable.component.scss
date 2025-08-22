@@ -1,0 +1,16 @@
+.datatable-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem; // espacio entre botón y campo
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+
+    p-button, p-iconField {
+      width: 100%;
+    }
+  }
+}

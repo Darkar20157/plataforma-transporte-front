@@ -1,0 +1,128 @@
+<div class="card flex justify-center">
+    <p-dialog [(visible)]="visible" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+        [style]="{ width: '60%' }" [draggable]="false" [resizable]="false" [closable]="true" (onHide)="close()">
+        <ng-template #header>
+            <div class="flex align-center">
+                <div class="image" *ngIf="getVehicleImageUrl(data)">
+                    <p-image class="rounded-2x1" imageClass="custom-image-class"
+                        [src]="path + '/' + getVehicleImageUrl(data)" [alt]="data.brand + ' ' + data.line" alt="Image"
+                        [preview]="false" width="120" />
+                </div>
+                <div class="flex flex-column ml-2">
+                    <span class="font-bold whitespace-nowrap">Documentos - {{data.brand + " " + data.line}} </span>
+                    <small> {{`${data.model} • ${data.color} • ${data.plate}` }}</small>
+                </div>
+            </div>
+        </ng-template>
+        <br>
+        <p-message *ngIf="visible" severity="error">
+            Las categorias que estan de franja roja son obligatorias
+        </p-message>
+        <br>
+        <div class="card-content">
+            <div class="flex flex-column mb-5">
+                <h4><i class="pi pi-download"></i> Subir Documentos</h4>
+                <small>Arrastra archivos aquí o haz clic para seleccionar</small>
+            </div>
+            <div class="selector mb-5">
+                <app-category-selector [categories]="categorySelector" [documents]="vehicleDocuments"
+                    [selected]="categorySelected" (selectedChange)="changeTypeCategory($event)"></app-category-selector>
+            </div>
+            <form *ngIf="form" [formGroup]="form" class="grid">
+                <div class="row">
+                    <ng-container *ngFor="let field of fieldsForm; let i = index">
+                        <div class="col mt-2 mb-2" [ngClass]="field.responsive || 'col-12'">
+
+                            <!-- Input -->
+                            <ng-container *ngIf="field.type === 'input'">
+                                <p-floatlabel class="mt-4 mb-1">
+                                    <input pInputText [pTooltip]="field.tooltip" tooltipPosition="top"
+                                        [pKeyFilter]="field.keyFilter" [type]="field.typeInput || 'text'"
+                                        formControlName="{{ toControlName(field.selector) }}"
+                                        [class.p-invalid]="isInvalid(toControlName(field.selector))" class="w-full" />
+                                    <label for="{{field.label}}">{{field.label}}{{field.required ? '*': '' }} </label>
+                                </p-floatlabel>
+                            </ng-container>
+
+                            <!-- DataPicker -->
+                            <ng-container *ngIf="field.type === 'date'">
+                                <div class="mt-4 mb-1">
+                                    <p-floatlabel>
+                                        <p-datepicker formControlName="{{ toControlName(field.selector) }}"
+                                            dateFormat="dd/mm/yy" [inputId]="field.label" showIcon iconDisplay="input"
+                                            appendTo="body" />
+                                        <label for="{{field.label}}">{{field.label}}{{field.required
+                                            ?
+                                            '*': '' }} </label>
+                                    </p-floatlabel>
+                                </div>
+                            </ng-container>
+
+                            <!-- Mensaje de error -->
+                            <p-message class="message-error" *ngIf="isInvalid(toControlName(field.selector))"
+                                severity="error" variant="simple">
+                                {{ field.label }} es requerido.
+                            </p-message>
+                        </div>
+                    </ng-container>
+                </div>
+            </form>
+            <app-custom-file-upload [buttonDisabled]="!!(!categorySelected || (form && form.invalid))"
+                (fileSelected)="onFileSelected($event)">
+            </app-custom-file-upload>
+        </div>
+        <br>
+        <!-- Tabs (solo categorías con documento) -->
+        <p-tabs [(value)]="selectedTab" scrollable>
+            <p-tablist>
+                <p-tab *ngFor="let category of categoriesWithDocuments" [value]="category.value"
+                    class="flex items-center gap-2">
+                    <i [class]="category.icon + ' ' + category.color"></i>
+                    <span>{{ category.label }}</span>
+                </p-tab>
+            </p-tablist>
+        </p-tabs>
+
+        <div class="grid mt-4">
+            <ng-container *ngIf="selectedTab">
+                <ng-container *ngIf="getVehicleDocumentsByType(data, selectedTab).length > 0; else noDocument">
+                    <div class="col-12 md:col-6 lg:col-4"
+                        *ngFor="let doc of getVehicleDocumentsByType(data, selectedTab)">
+                        <p-card [style]="{ width: '15rem', overflow: 'hidden' }">
+                            <ng-template #header>
+                                <div class="image-placeholder">
+                                    <img alt="Documento" class="w-full" *ngIf="selectedTab === 'IMAGE'"
+                                        [src]="path + '/' + getVehicleDocumentUrl(data, selectedTab)" />
+                                    <i *ngIf="selectedTab !== 'IMAGE'" class="pi pi-file-pdf"></i>
+                                </div>
+                            </ng-template>
+                            <ng-template #title>
+                                {{ data.brand + ' ' + data.line }}
+                            </ng-template>
+                            <div class="description" *ngFor="let field of getFields(selectedTab)">
+                                <small>
+                                    {{ getLabelDescription(field, selectedTab) }}
+                                </small>
+                            </div>
+                            <ng-template #footer>
+                                <div class="flex gap-2 mt-2">
+                                    <p-button label="Ver" icon="pi pi-eye" severity="secondary" [outlined]="true"
+                                        (click)="onPreviewDocumentByUrl(doc.url + '.' + doc.file_type)" />
+                                    <p-button label="Borrar" icon="pi pi-ban" severity="danger" [outlined]="true"
+                                        (click)="onDeleteDocumentByurl(doc?.id ?? 0)" />
+                                </div>
+                            </ng-template>
+                        </p-card>
+                    </div>
+                </ng-container>
+
+
+                <ng-template #noDocument>
+                    <p class="text-center w-full text-gray-400 mt-3">
+                        No hay documentos para esta categoría.
+                    </p>
+                </ng-template>
+            </ng-container>
+        </div>
+    </p-dialog>
+</div>

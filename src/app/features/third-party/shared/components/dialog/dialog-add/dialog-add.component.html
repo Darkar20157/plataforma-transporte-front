@@ -1,0 +1,71 @@
+<div class="card flex justify-center">
+    <p-dialog [(visible)]="visible" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+        [style]="{ width: '50vw' }" [draggable]="false" [resizable]="false" (onHide)="closeDialog()">
+        <ng-template #header>
+            <div class="inline-flex items-center justify-center gap-2">
+                <span class="font-bold whitespace-nowrap">Agregar {{type}} </span>
+            </div>
+        </ng-template>
+        <form *ngIf="form" [formGroup]="form" class="grid">
+            <div class="row">
+                <ng-container *ngFor="let field of fieldsForm; let i = index">
+                    <div class="col mt-2 mb-2" *ngIf="field.showField == null || field.showField()"
+                        [ngClass]="field.responsive || 'col-12'">
+                        <!-- Select -->
+                        <ng-container *ngIf="field.type === 'select'">
+                            <p-floatlabel class="w-full md:w-56 mt-4 mb-1">
+                                <p-select [options]="field.options" optionValue="value" optionLabel="label"
+                                    [pTooltip]="field.tooltip" tooltipPosition="top" appendTo="body"
+                                    formControlName="{{ toControlName(field.selector) }}" optionValue="value"
+                                    [class.p-invalid]="isInvalid(toControlName(field.selector))"
+                                    class="w-full md:w-56" />
+                                <label for="{{field.label}}">{{field.label}}{{field.required ? '*': '' }} </label>
+                            </p-floatlabel>
+                        </ng-container>
+                        <!-- Input -->
+                        <ng-container *ngIf="field.type === 'input'">
+                            <p-floatlabel class="mt-4 mb-1">
+                                <input pInputText [pTooltip]="field.tooltip" tooltipPosition="top"
+                                    [pKeyFilter]="field.keyFilter" [type]="field.typeInput || 'text'"
+                                    formControlName="{{ toControlName(field.selector) }}"
+                                    [class.p-invalid]="isInvalid(toControlName(field.selector))" class="w-full"
+                                    (blur)="field.blurEvent && onBlurField(field.selector)" />
+                                <label for="{{field.label}}">{{field.label}}{{field.required ? '*': '' }} </label>
+                            </p-floatlabel>
+                        </ng-container>
+                        <!-- InputMask -->
+                        <ng-container *ngIf="field.type === 'inputmask'">
+                            <p-floatlabel class="mt-4 mb-1">
+                                <p-inputMask [pTooltip]="field.tooltip" tooltipPosition="top" [mask]="field.mask"
+                                    formControlName="{{ toControlName(field.selector) }}"
+                                    [class.p-invalid]="isInvalid(toControlName(field.selector))" class="w-full" />
+                                <label for="{{field.label}}">{{field.label}}{{field.required ? '*': '' }} </label>
+                            </p-floatlabel>
+                        </ng-container>
+                        <!-- ToggleButton -->
+                        <ng-container *ngIf="field.type === 'togglebutton'">
+                            <div class="mt-4 mb-1">
+                                <p-togglebutton [pTooltip]="field.tooltip" tooltipPosition="top" [onLabel]="'Activo'"
+                                    [offLabel]="'Inactivo'" [onIcon]="'pi pi-check'" [offIcon]="'pi pi-times'"
+                                    class="w-full" formControlName="{{ toControlName(field.selector) }}"
+                                    [class.p-invalid]="isInvalid(toControlName(field.selector))" />
+                            </div>
+                        </ng-container>
+                        <!-- MessageError -->
+                        <p-message *ngIf="form.get(field.selector)?.hasError('exists')" severity="warn">
+                            Ya existe un registro con este valor
+                        </p-message>
+                        <p-message class="message-error" *ngIf="isInvalid(toControlName(field.selector))"
+                            severity="error" variant="simple">
+                            {{ field.label }} es requerido.
+                        </p-message>
+                    </div>
+                </ng-container>
+            </div>
+        </form>
+        <ng-template #footer>
+            <p-button label="Cancelar" [raised]="true" [text]="true" severity="secondary" (click)="visible = false" />
+            <p-button label="Guardar" [raised]="true" severity="primary" (click)="onSubmit()" />
+        </ng-template>
+    </p-dialog>
+</div>

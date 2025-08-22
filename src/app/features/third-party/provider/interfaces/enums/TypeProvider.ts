@@ -1,0 +1,7 @@
+export enum TypeProvider {
+    AFFILIATE = "AFFILIATE",
+    CONVENTION= "CONVENTION",
+    CDA = "CDA",
+    MECHANIC = "MECHANIC",
+    INSURATOR = "INSURATOR"
+}

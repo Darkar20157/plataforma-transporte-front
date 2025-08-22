@@ -1,0 +1,139 @@
+<div class="card flex justify-center">
+    <p-dialog [(visible)]="visible" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+        [style]="{ width: '60%' }" [draggable]="false" [resizable]="false" [closable]="true" (onHide)="close()">
+        <ng-template #header>
+            <div class="inline-flex items-center justify-center gap-2">
+                <span class="font-bold whitespace-nowrap">Editar Vehiculo</span>
+            </div>
+        </ng-template>
+        <p-stepper [value]="1" class="basis-[50rem]">
+            <p-step-list>
+                <p-step *ngFor="let sectionStep of sectionStepper"
+                    [value]="sectionStep.numberStep">{{sectionStep.nameStep}}</p-step>
+            </p-step-list>
+            <p-step-panels>
+                <p-step-panel *ngFor="let step of fieldStepper" [value]="step.numberStepper">
+                    <ng-template #content let-activateCallback="activateCallback" let-value="value">
+                        <div class="flex flex-col">
+                            <div class="w-full box mt-2 mb-2" *ngFor="let formSection of step.forms; let i = index">
+                                <h2 class="title mt-1 mb-1">
+                                    <i [class]="formSection.icon"></i>
+                                    {{formSection.title}}
+                                </h2>
+                                <form *ngIf="formGroups?.[step.numberStepper]?.[i]"
+                                    [formGroup]="formGroups[step.numberStepper][i]">
+                                    <div class="row">
+                                        <ng-container *ngFor="let field of formSection.fields">
+                                            <div class="col mt-2 mb-2" [ngClass]="field.responsive || 'col-12'">
+                                                <!-- Select -->
+                                                <ng-container *ngIf="field.type === 'select'">
+                                                    <p-floatlabel class="w-full md:w-56 mt-4 mb-1">
+                                                        <p-select [options]="field.options" optionValue="value"
+                                                            optionLabel="label" [pTooltip]="field.tooltip"
+                                                            tooltipPosition="top" appendTo="body"
+                                                            formControlName="{{ toControlName(field.selector) }}"
+                                                            optionValue="value"
+                                                            [class.p-invalid]="isInvalid(toControlName(field.selector), step.numberStepper, i)"
+                                                            class="w-full md:w-56" />
+                                                        <label for="{{field.label}}">{{field.label}}{{field.required ?
+                                                            '*': '' }} </label>
+                                                    </p-floatlabel>
+                                                </ng-container>
+
+                                                <!-- Input -->
+                                                <ng-container *ngIf="field.type === 'input'">
+                                                    <p-floatlabel class="mt-4 mb-1">
+                                                        <input pInputText [pTooltip]="field.tooltip"
+                                                            tooltipPosition="top" [pKeyFilter]="field.keyFilter"
+                                                            [type]="field.typeInput || 'text'"
+                                                            formControlName="{{ toControlName(field.selector) }}"
+                                                            [class.p-invalid]="isInvalid(toControlName(field.selector), step.numberStepper, i)"
+                                                            class="w-full" />
+                                                        <label for="{{field.label}}">{{field.label}}{{field.required ?
+                                                            '*': '' }} </label>
+                                                    </p-floatlabel>
+                                                </ng-container>
+
+                                                <!-- InputMask -->
+                                                <ng-container *ngIf="field.type == 'inputmask'">
+                                                    <p-floatlabel class="mt-4 mb-1">
+                                                        <p-inputMask [pTooltip]="field.tooltip" tooltipPosition="top"
+                                                            formControlName="{{ toControlName(field.selector) }}"
+                                                            [class.p-invalid]="isInvalid(toControlName(field.selector), step.numberStepper, i)"
+                                                            class="w-full" />
+                                                        <label for="{{field.label}}">{{field.label}}{{field.required ?
+                                                            '*': '' }} </label>
+                                                    </p-floatlabel>
+                                                </ng-container>
+
+                                                <!-- ToggleButton -->
+                                                <ng-container *ngIf="field.type === 'togglebutton'">
+                                                    <div class="mt-4 mb-1">
+                                                        <p-togglebutton [pTooltip]="field.tooltip" tooltipPosition="top"
+                                                            [onLabel]="'Activo'" [offLabel]="'Inactivo'"
+                                                            [onIcon]="'pi pi-check'" [offIcon]="'pi pi-times'"
+                                                            class="w-full"
+                                                            formControlName="{{ toControlName(field.selector) }}"
+                                                            [class.p-invalid]="isInvalid(toControlName(field.selector), step.numberStepper, i)" />
+                                                    </div>
+                                                </ng-container>
+
+                                                <!-- DatePicker -->
+                                                <ng-container *ngIf="field.type === 'date'">
+                                                    <div class="mt-4 mb-1">
+                                                        <p-floatlabel>
+                                                            <p-datepicker
+                                                                formControlName="{{ toControlName(field.selector) }}"
+                                                                dateFormat="dd/mm/yy"
+                                                                [inputId]="field.label" showIcon iconDisplay="input"
+                                                                appendTo="body" />
+                                                            <label for="{{field.label}}">{{field.label}}{{field.required
+                                                                ?
+                                                                '*': '' }} </label>
+                                                        </p-floatlabel>
+                                                    </div>
+                                                </ng-container>
+
+                                                <!-- SelectMultiple -->
+                                                <ng-container *ngIf="field.type === 'multiselect'">
+                                                    <div class="mt-4 mb-1">
+                                                        <p-floatlabel class="w-full md:w-80">
+                                                            <p-multiselect id="over_label"
+                                                                formControlName="{{ toControlName(field.selector) }}"
+                                                                [inputId]="field.label" [options]="field.options" filter
+                                                                display="{{field.display}}" [maxSelectedLabels]="4"
+                                                                selectionLimit="3" appendTo="body" class="w-full" />
+                                                            <label for="{{field.label}}">{{field.label}}{{field.required
+                                                                ?
+                                                                '*': '' }} </label>
+                                                        </p-floatlabel>
+                                                    </div>
+                                                </ng-container>
+                                                <p-message class="message-error"
+                                                    *ngIf="isInvalid(toControlName(field.selector), step.numberStepper, i)"
+                                                    severity="error" variant="simple">
+                                                    {{ field.label }} es requerido.
+                                                </p-message>
+                                            </div>
+                                        </ng-container>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="flex pt-6 justify-between">
+                            <p-button label="Atras" severity="secondary" icon="pi pi-arrow-left" *ngIf="value > 1"
+                                (onClick)="activateCallback(step.numberStepper - 1)" />
+
+                            <p-button label="Siguiente" icon="pi pi-arrow-right" iconPos="right"
+                                *ngIf="value < fieldStepper.length"
+                                (onClick)="activateCallback(step.numberStepper + 1)" />
+
+                            <p-button label="Guardar" icon="pi pi-save" iconPos="left"
+                                *ngIf="value == fieldStepper.length" (onClick)="onSubmitEdit()" />
+                        </div>
+                    </ng-template>
+                </p-step-panel>
+            </p-step-panels>
+        </p-stepper>
+    </p-dialog>
+</div>

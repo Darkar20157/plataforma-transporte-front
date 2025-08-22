@@ -1,0 +1,12 @@
+<p-dialog [(visible)]="visible" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '70vw', 'max-height': '80vh' }" [contentStyle]="{ 'overflow-y': 'auto', 'max-height': '65vh' }"
+    [draggable]="false" [resizable]="false" (onHide)="closeDialog()">
+
+    <ng-template #header>
+        <div class="inline-flex items-center justify-center gap-2">
+            <span class="font-bold whitespace-nowrap">Detalles del {{ type }} </span>
+        </div>
+    </ng-template>
+    <br>
+    <app-data-view-panel [dataView]="dataView" [dataSource]="dataToView" [type]="type"></app-data-view-panel>
+</p-dialog>

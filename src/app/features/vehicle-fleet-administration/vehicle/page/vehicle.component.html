@@ -1,0 +1,31 @@
+<div class="vehicle-page">
+  <!-- Header de la página -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Gestion de Vehiculos</h2>
+        <p>Administra todos los vehiculos y sus documentos de la flota de transporte</p>
+      </div>
+    </div>
+    <div class="page-body">
+      <!-- Toolbar -->
+      <app-toolbar (searchData)="searchData($event)" (dialogAddStepperForm)="open()"></app-toolbar>
+      
+      <div class="vehicle-card-list">
+        <app-card-list *ngFor="let v of vehicles" [vehicle]="v" [isSelected]="isVehicleSelected(v)" [progress]="true" [documentsRequired]="documentsRequired"
+          (onVehicleSelect)="onVehicleSelected($event)" [numberDocument]="numberDocuments" (dialogStepperEditForm)="edit($event)" (dialogDocumentForm)="upload($event)">
+        </app-card-list>
+      </div>
+    </div>
+  </div>
+  <p-paginator (onPageChange)="onPageChange($event)" [first]="page * size" [rows]="size" [totalRecords]="totalRecords" [rowsPerPageOptions]="[6, 10, 15]" />
+
+  <!-- Add -->
+  <app-dialog-add-stepper [fieldStepper]="fieldStepper" (formSubmittedEvent)="handleFormSubmit($event)"></app-dialog-add-stepper>
+  <!-- Edit -->
+  <app-dialog-edit-stepper [fieldStepper]="fieldStepper" (formEditSubmittedEvent)="handleFormEditSubmit($event)" [dataToEditSignal]="selectedEditVehicle" ></app-dialog-edit-stepper>
+
+  <app-dialog-document [dataToDocumentSignal]="selectedDocumentVehicle" [categorySelector]="categories" (formSubmittedEvent)="handleDocumentFormSubmit($event)" (deleteDocumentEvent)="handleDocumentDelete($event)"></app-dialog-document>
+
+  <p-confirmdialog></p-confirmdialog>
+</div>

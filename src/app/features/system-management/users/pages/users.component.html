@@ -1,0 +1,34 @@
+<div class="client-page">
+  <!-- Header de la página -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Gestión de Usuarios</h2>
+        <p>Administra todos los usuarios de tu flota de transporte</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="card">
+      <!-- Toolbar -->
+      <app-toolbar (dialogAddForm)="open()" (exportClicked)="onExport()"></app-toolbar>
+      <!-- Datatable -->
+      <app-datatable [data]="users" [totalRecords]="totalRecords" [datatableField]="datatableField"
+        [activityUser]="activityUser" [type]="'usuarios'" (lazyLoad)="loadUsers($event)"
+        (dialogEditForm)="edit($event)" (dialogViewData)="view($event)" (dialogDeleteData)="delete($event)" />
+      <!-- Add -->
+      <app-dialog-add [fields]="fields" [type]="'Usuarios'" (formSubmittedEvent)="handleFormSubmit($event)"
+        (typeDocumentChanged)="handleTypeDocumentChange($event)"
+        (blurEvent)="handleFieldAddBlur($event)"></app-dialog-add>
+      <!-- Edit -->
+      <app-dialog-edit [fields]="fields" [type]="'Usuario'" (formEditedSubmittedEvent)="handleFormEditSubmit($event)"
+        (typeDocumentChanged)="handleTypeDocumentChange($event)" [dataToEditSignal]="selectedUser"
+        [typeThirdPartyIdSignal]="selectedTypeThirdParty" [pathAvatar]="pathAvatar" (blurEvent)="handleFieldEditBlur($event)"
+        (fileUploadSubmitted)="handleUploadFile($event)" />
+
+      <app-dialog-view [dataView]="dataView" [dataToView]="dataToView" [type]="'Usuarios'" [pathAvatar]="pathAvatar"></app-dialog-view>
+
+      <p-confirmdialog></p-confirmdialog>
+    </div>
+  </div>
+</div>

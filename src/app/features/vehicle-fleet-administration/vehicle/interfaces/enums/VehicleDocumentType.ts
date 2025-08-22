@@ -1,0 +1,15 @@
+export enum VehicleDocumentType {
+    TRANSIT_LICENSE = 'TRANSIT_LICENSE',
+    OPERATION_CARD = 'OPERATION_CARD',
+    SOAT = 'SOAT',
+    POLICY_RCC_AND_RCE = 'POLICY_RCC_AND_RCE',
+    TECHNOMECHANICS = 'TECHNOMECHANICS',
+    FUR = 'FUR',
+    RUNT = 'RUNT',
+    PREVENT = 'PREVENT',
+    SIMIT = 'SIMIT',
+    GPS = 'GPS',
+    SINISTER = 'SINISTER',
+    ALL_RISK = 'ALL_RISK',
+    IMAGE = 'IMAGE'
+}

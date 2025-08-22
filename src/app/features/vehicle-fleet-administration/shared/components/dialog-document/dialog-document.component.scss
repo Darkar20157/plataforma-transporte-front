@@ -1,0 +1,78 @@
+:host ::ng-deep p-image img {
+  border-radius: 12px;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Contorno del área de subida */
+.card-content {
+  border: 3px rgb(178, 178, 178);
+  border-style: dashed;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+/* Placeholder de imagen */
+.image-placeholder {
+  height: 150px;
+  background-color: #f4f4f4;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.image-placeholder img {
+  height: 150px;
+  object-fit: contain;
+}
+
+/* ------------- Nuevo: layout wrap para las cards ------------- */
+/* Aplica solo dentro de este componente (no tocar global) */
+:host ::ng-deep .grid.mt-4 {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 1rem;
+  margin: 0; /* evita márgenes extra que pueda tener .grid */
+  align-items: flex-start;
+}
+
+/* Cada columna (primeflex .col-12) se comportará como una "celda" flexible */
+:host ::ng-deep .grid.mt-4 > .col-12 {
+  box-sizing: border-box;
+  display: flex;             /* para centrar el p-card dentro */
+  justify-content: center;   /* centra el card horizontalmente */
+  padding: 0;                /* evita padding extra que cambie el layout */
+}
+
+/* Ancho de las celdas según breakpoints (override de las utilidades de PrimeFlex) */
+:host ::ng-deep .grid.mt-4 > .col-12 {
+  flex: 0 0 calc(33.333% - 1rem) !important;
+  max-width: calc(33.333% - 1rem) !important;
+}
+
+/* Tablet: 2 por fila */
+@media (max-width: 991px) {
+  :host ::ng-deep .grid.mt-4 > .col-12 {
+    flex: 0 0 calc(50% - 1rem) !important;
+    max-width: calc(50% - 1rem) !important;
+  }
+}
+
+/* Mobile: 1 por fila */
+@media (max-width: 575px) {
+  :host ::ng-deep .grid.mt-4 > .col-12 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Asegurar que el p-card no desborde y se adapte dentro de la celda */
+:host ::ng-deep .grid.mt-4 > .col-12 p-card {
+  width: 100% !important;        /* hará que el p-card ocupe el ancho de la celda */
+  max-width: 15rem;              /* opcional: límite si quieres que no crezca demasiado */
+  box-sizing: border-box;
+}

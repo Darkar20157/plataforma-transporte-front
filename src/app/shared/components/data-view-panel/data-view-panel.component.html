@@ -1,0 +1,39 @@
+<div class="data-view-wrapper">
+    <div class="sidebar">
+        <div class="header">
+            <h3>Detalles del {{ type }}</h3>
+            <span class="badge">{{ dataSource?.contract_nro || dataSource?.fuec_cod_complete }}</span>
+        </div>
+        <ul>
+            <li *ngFor="let section of dataView; let i = index" [class.active]="i === selectedIndex"
+                (click)="selectedIndex = i">
+                <i [class]="section.icon"></i>
+                <div class="section-title">
+                    {{ section.title }}
+                    <small>{{ section.selectors.length }} datos</small>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <div class="content-header">
+            <i [class]="dataView[selectedIndex].icon"></i>
+            <div>
+                <h2>{{ dataView[selectedIndex].title }}</h2>
+                <p>Información detallada</p>
+            </div>
+        </div>
+
+        <div class="fields-grid">
+            <ng-container *ngFor="let field of dataView[selectedIndex]?.selectors">
+                <div class="field-card" *ngIf="shouldShowSelector(field)"
+                    [class.full-width]="field.selector === 'object_contract'">
+                    <label><i class="{{field.icon}}"></i> {{ field.name }}</label>
+                    <div>{{ getValue(field) }}</div>
+                </div>
+            </ng-container>
+
+        </div>
+    </div>
+</div>

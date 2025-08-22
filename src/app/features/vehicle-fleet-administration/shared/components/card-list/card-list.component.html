@@ -1,0 +1,36 @@
+<p-card class="vehicle-card" [ngClass]="{'selected': isSelected}" (click)="onCardClick()">
+  <div class="header">
+    <div>
+      <h2>{{ vehicle?.brand }} {{ vehicle?.line }}</h2>
+      <span>{{ vehicle?.model }} • {{ vehicle?.color }}</span>
+    </div>
+    <p-tag [value]="stateDocument(vehicle?.vehicle_documents || [])" [rounded]="true"
+      [severity]="severityDocument(vehicle?.vehicle_documents || [])">
+    </p-tag>
+  </div>
+  <div class="progress" *ngIf="progress">
+    <p-progressbar [value]="statePorcentageDocument(vehicle?.vehicle_documents || [])"
+      [color]="stateColor(vehicle?.vehicle_documents || [])" />
+  </div>
+  <br>
+
+  <div class="image-placeholder">
+    <i class="pi pi-image" *ngIf="vehicle && !existImage(vehicle)"></i>
+    <img width="240" *ngIf="vehicle && existImage(vehicle)" [src]="path + '/' +getVehicleImageUrl(vehicle)"
+      alt="Vehicle Image" />
+  </div>
+
+  <div class="details">
+    <div><i class="pi pi-car"></i> {{ vehicle?.plate }}</div>
+    <div><i class="pi pi-bolt"></i> {{ vehicle?.engine_type }}</div>
+    <div><i class="pi pi-folder"></i> {{ vehicle?.vehicle_documents?.length || 0 }} Docs.</div>
+    <div><i class="pi pi-calendar"></i> {{ vehicle?.date_mileage || 0 | timestampToDate | date: 'dd/MM/yyyy' }}</div>
+  </div>
+
+  <div class="actions">
+    <button pButton label="Editar" icon="pi pi-pencil" class="p-button-outlined"
+      (click)="onEdit(vehicle?.id || 0)"></button>
+    <button pButton label="Documentos" icon="pi pi-folder" class="p-button-primary"
+      (click)="onUpload(vehicle?.id || 0)"></button>
+  </div>
+</p-card>

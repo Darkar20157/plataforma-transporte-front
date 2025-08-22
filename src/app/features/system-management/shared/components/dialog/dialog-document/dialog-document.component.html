@@ -1,0 +1,103 @@
+<div class="card flex justify-center">
+    <p-dialog [(visible)]="visible" [modal]="true" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+        [style]="{ width: '50vw' }" [draggable]="false" [resizable]="false" (onHide)="closeDialog()">
+
+        <ng-template #header>
+            <div class="inline-flex items-center justify-center gap-2">
+                <span class="font-bold whitespace-nowrap">{{ type }}</span>
+            </div>
+        </ng-template>
+
+        <!-- Formulario por sección -->
+        <div *ngFor="let fieldForm of fieldsForm">
+            <p-divider align="center" type="solid">
+                <b>{{ fieldForm.section }}</b>
+            </p-divider>
+            <br>
+
+            <form *ngIf="formGroups[fieldForm.section]" [formGroup]="formGroups[fieldForm.section]"
+                (ngSubmit)="onSubmit(fieldForm.section)">
+                <div class="row">
+                    <!-- Campo -->
+                    <div *ngFor="let field of fieldForm.fields" [ngClass]="field.responsive" class="mb-3">
+
+                        <!-- Select -->
+                        <ng-container *ngIf="field.type === 'select'">
+                            <p-floatlabel class="w-full">
+                                <p-select [options]="field.options" optionValue="value" optionLabel="label"
+                                    [pTooltip]="field.tooltip" tooltipPosition="top" appendTo="body"
+                                    [formControlName]="toControlName(field.selector)"
+                                    [class.p-invalid]="isInvalid(fieldForm.section, toControlName(field.selector))"
+                                    class="w-full" />
+                                <label>{{ field.label }}{{ field.required ? '*' : '' }}</label>
+                            </p-floatlabel>
+                        </ng-container>
+
+                        <!-- Input -->
+                        <ng-container *ngIf="field.type === 'input'">
+                            <p-floatlabel class="w-full">
+                                <input pInputText [pTooltip]="field.tooltip" tooltipPosition="top"
+                                    [pKeyFilter]="field.keyFilter" [type]="field.typeInput || 'text'"
+                                    [formControlName]="toControlName(field.selector)"
+                                    [class.p-invalid]="isInvalid(fieldForm.section, toControlName(field.selector))"
+                                    class="w-full" />
+                                <label>{{ field.label }}{{ field.required ? '*' : '' }}</label>
+                            </p-floatlabel>
+                        </ng-container>
+
+                        <!-- Upload -->
+                        <ng-container *ngIf="field.type === 'uploadfile'">
+                            <ng-container
+                                *ngIf="getDocumentUrl(fieldForm.section) && !replacedDocuments[fieldForm.section]; else uploadBlock">
+                                <div class="document-preview">
+                                    <div class="icon-box">
+                                        <i class="pi pi-file-pdf"></i>
+                                    </div>
+                                    <div class="document-info">
+                                        <p class="filename">{{ getDocumentFilename(fieldForm.section) }}</p>
+                                    </div>
+                                    <a [href]="getDocumentUrl(fieldForm.section)" target="_blank"
+                                        title="Abrir en nueva pestaña" class="open-icon">
+                                        <i class="pi pi-external-link"></i>
+                                    </a>
+
+                                    <!-- Botón para reemplazar -->
+                                    <button type="button" class="replace-btn" (click)="resetUpload(fieldForm.section)"
+                                        title="Reemplazar archivo">
+                                        <i class="pi pi-refresh"></i>
+                                    </button>
+                                </div>
+                            </ng-container>
+
+                            <!-- Si no existe, permitir subir -->
+                            <ng-template #uploadBlock>
+                                <app-upload-viewer [accept]="'.pdf,.jpg,.png'"
+                                    (fileSelected)="onUpload($event, fieldForm.section, field)">
+                                </app-upload-viewer>
+                            </ng-template>
+
+                        </ng-container>
+
+                        <!-- DatePicker -->
+                        <ng-container *ngIf=" field.type==='date'">
+                            <div class=" mt-4 mb-1">
+                                <p-floatlabel>
+                                    <p-datepicker formControlName="{{ toControlName(field.selector) }}"
+                                        [inputId]="field.label" showIcon iconDisplay="input" appendTo="body" />
+                                    <label for="{{field.label}}">{{field.label}}{{field.required
+                                        ?
+                                        '*': '' }} </label>
+                                </p-floatlabel>
+                            </div>
+                        </ng-container>
+                    </div>
+
+                    <!-- Botones por sección -->
+                    <div class="w-full">
+                        <button class="w-full" pButton type="submit" label="Guardar" icon="pi pi-save"></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </p-dialog>
+</div>

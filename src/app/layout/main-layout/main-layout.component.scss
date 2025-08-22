@@ -1,0 +1,72 @@
+.layout-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.layout-content {
+  flex: 1;
+  display: flex;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  max-height: 100vh;;
+  margin-left: 16rem;
+  transition: margin-left 0.3s ease;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--p-surface-ground);
+
+  &.sidebar-collapsed {
+    margin-left: 4rem;
+  }
+
+  .content-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 2rem;
+    min-height: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding-bottom: 6rem; // Espacio para el dock
+
+    &.sidebar-collapsed {
+      margin-left: 0;
+    }
+
+    .content-wrapper {
+      padding: 1.5rem 1rem 2rem 1rem;
+    }
+  }
+
+  .layout-container {
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding-bottom: 5.5rem;
+
+    .content-wrapper {
+      padding: 1rem 0.75rem 1.5rem 0.75rem;
+    }
+  }
+
+  .layout-container {
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+  }
+}

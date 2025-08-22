@@ -1,0 +1,35 @@
+<div class="client-page">
+  <!-- Header de la página -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Gestión de Proveedores</h2>
+        <p>Administra todos los proveedores de tu flota de transporte</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="card" style="margin-bottom: 4vh !important;">
+      <!-- Toolbar -->
+      <app-toolbar (dialogAddForm)="open()" (exportClicked)="onExport()"></app-toolbar>
+      <!-- Datatable -->
+      <app-datatable [data]="providers" [totalRecords]="totalRecords" [datatableField]="datatableField"
+        [activityUser]="activityUser" [type]="'clientes'" (lazyLoad)="loadClients($event)"
+        (dialogEditForm)="edit($event)" (dialogViewData)="view($event)" (dialogDeleteData)="delete($event)" />
+      <!-- Add -->
+      <app-dialog-add [fields]="fields" [type]="'Clientes'" (formSubmittedEvent)="handleFormSubmit($event)"
+        (typeDocumentChanged)="handleTypeDocumentChange($event)"
+        (blurEvent)="handleFieldAddBlur($event)"></app-dialog-add>
+      <!-- Edit -->
+      <app-dialog-edit [fields]="fields" [type]="'Cliente'" (formEditedSubmittedEvent)="handleFormEditSubmit($event)"
+        (typeDocumentChanged)="handleTypeDocumentChange($event)" [dataToEditSignal]="selectedProvider"
+        [typeThirdPartyIdSignal]="selectedTypeThirdParty" [pathAvatar]="pathAvatar"
+        (blurEvent)="handleFieldEditBlur($event)" (fileUploadSubmitted)="handleUploadFile($event)" />
+
+      <app-dialog-view [dataView]="dataView" [dataToView]="dataToView" [type]="'Clientes'"
+        [pathAvatar]="pathAvatar"></app-dialog-view>
+
+      <p-confirmdialog></p-confirmdialog>
+    </div>
+  </div>
+</div>
